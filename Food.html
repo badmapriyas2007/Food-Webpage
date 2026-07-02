@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruchi Tiffin Center — Order Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --leaf-dark:#1f3d2b;
+    --leaf:#2c5540;
+    --plate:#fdf6e8;
+    --brass:#c8973f;
+    --brass-light:#e3b968;
+    --spice:#8b2a2a;
+    --ink:#2b2118;
+    --ink-soft:#5c5044;
+    --line:#d8c9a3;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(31,61,43,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Work Sans',sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(200,151,63,0.12), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(139,42,42,0.10), transparent 45%),
+      var(--plate);
+    color:var(--ink);
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px 60px;}
+ 
+  /* ---------- Header ---------- */
+  header.hero{
+    background:
+      linear-gradient(160deg, var(--leaf-dark), var(--leaf) 70%);
+    color:var(--plate);
+    padding:46px 20px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brass-light);font-weight:600;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--brass-light);}
+  h1.brand{
+    font-family:'Fraunces',serif;
+    font-weight:800;
+    font-size:clamp(34px,5vw,54px);
+    margin:10px 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .tagline{color:#dfe9df;font-size:16px;max-width:520px;line-height:1.5;}
+  .hero-meta{
+    display:flex;gap:26px;margin-top:26px;flex-wrap:wrap;
+  }
+  .hero-meta div{font-size:13px;color:#cfe0cf;}
+  .hero-meta strong{display:block;font-family:'Fraunces',serif;font-size:19px;color:var(--plate);font-weight:600;}
+ 
+  /* ---------- Section labels ---------- */
+  .section-label{
+    display:flex;align-items:baseline;gap:12px;margin:48px 0 20px;
+  }
+  .section-label .num{
+    font-family:'Fraunces',serif;font-weight:700;color:var(--brass);font-size:14px;
+    border:1px solid var(--brass);border-radius:100px;padding:3px 11px;
+  }
+  .section-label h2{
+    font-family:'Fraunces',serif;font-size:26px;margin:0;color:var(--leaf-dark);
+  }
+  .section-label .rule{flex:1;height:1px;background:var(--line);}
+ 
+  /* ---------- Menu grid ---------- */
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:18px;
+  }
+  .item-card{
+    background:#fffdf7;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 16px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    position:relative;
+  }
+  .item-card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow);
+    border-color:var(--brass-light);
+  }
+  .item-card.active{
+    border-color:var(--brass);
+    background:#fff9ec;
+  }
+  .item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .item-name{font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--ink);}
+  .item-price{font-size:14px;color:var(--spice);font-weight:600;margin-top:2px;}
+  label.chk{
+    position:relative;display:inline-block;width:22px;height:22px;flex-shrink:0;
+  }
+  label.chk input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0;}
+  label.chk span{
+    position:absolute;inset:0;border:1.5px solid var(--brass);border-radius:6px;
+    background:#fff;transition:background .15s, border-color .15s;
+  }
+  label.chk input:checked + span{background:var(--brass);}
+  label.chk input:checked + span::after{
+    content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg);
+  }
+  .qty-row{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  }
+  .qty-row span.lbl{font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+  .qty-controls{display:flex;align-items:center;gap:8px;}
+  .qty-controls button{
+    width:26px;height:26px;border-radius:7px;border:1px solid var(--line);
+    background:#fff;color:var(--leaf-dark);font-size:16px;cursor:pointer;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s;
+  }
+  .qty-controls button:hover{background:var(--brass-light);border-color:var(--brass-light);color:#fff;}
+  .qty-controls input{
+    width:38px;text-align:center;border:1px solid var(--line);border-radius:7px;
+    padding:4px 2px;font-size:14px;font-family:inherit;
+  }
+  .item-subtotal{font-size:12.5px;color:var(--leaf);font-weight:600;margin-top:8px;min-height:16px;}
+ 
+  /* ---------- Form ---------- */
+  .form-card{
+    background:#fffdf7;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 22px;box-shadow:var(--shadow);
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;}
+  .form-grid .full{grid-column:1 / -1;}
+  .field label{
+    display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--ink-soft);margin-bottom:6px;font-weight:600;
+  }
+  .field input, .field textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;
+    font-family:inherit;font-size:14.5px;background:#fff;color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(200,151,63,0.18);
+  }
+  .field textarea{resize:vertical;min-height:64px;}
+  .error-msg{color:var(--spice);font-size:12px;margin-top:5px;display:none;}
+  .field.invalid input, .field.invalid textarea{border-color:var(--spice);}
+  .field.invalid .error-msg{display:block;}
+ 
+  .place-order-btn{
+    margin-top:22px;
+    background:var(--spice);
+    color:#fff;border:none;border-radius:10px;
+    padding:14px 26px;font-size:15.5px;font-weight:600;font-family:inherit;
+    cursor:pointer;letter-spacing:.02em;
+    transition:background .18s ease, transform .12s ease, box-shadow .18s ease;
+    box-shadow:0 6px 18px rgba(139,42,42,0.28);
+  }
+  .place-order-btn:hover{background:#a53434;transform:translateY(-2px);box-shadow:0 10px 22px rgba(139,42,42,0.35);}
+  .place-order-btn:active{transform:translateY(0);}
+ 
+  /* ---------- Order summary / receipt ---------- */
+  .receipt{
+    background:var(--leaf-dark);
+    color:var(--plate);
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    position:relative;
+    overflow:hidden;
+    min-height:180px;
+  }
+  .receipt::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(100deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 22px);
+  }
+  .receipt-inner{position:relative;z-index:1;}
+  .receipt h3{
+    font-family:'Fraunces',serif;font-size:20px;margin:0 0 4px;color:var(--brass-light);
+  }
+  .receipt .placeholder{color:#b9c7ba;font-size:14px;line-height:1.6;}
+  .receipt-line{
+    display:flex;justify-content:space-between;font-size:14.5px;
+    padding:7px 0;border-bottom:1px dashed rgba(255,255,255,0.15);
+  }
+  .receipt-line span:first-child{color:#dfe9df;}
+  .receipt-line span:last-child{font-weight:600;}
+  .receipt-total{
+    display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;
+    border-top:1px solid var(--brass);
+    font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--brass-light);
+  }
+  .thankyou{
+    margin-top:16px;padding:12px 14px;border-radius:9px;
+    background:rgba(200,151,63,0.16);border:1px solid var(--brass);
+    font-size:14px;color:var(--plate);display:none;
+  }
+  .thankyou.show{display:block;animation:pop .3s ease;}
+  @keyframes pop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+ 
+  .layout-two{display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:start;}
+ 
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:50px;
+  }
+ 
+  @media (max-width:760px){
+    .form-grid{grid-template-columns:1fr;}
+    .layout-two{grid-template-columns:1fr;}
+    header.hero{padding:36px 18px 32px;}
+  }
+</style>
+</head>
+<body>
+ 
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Since 1987 · Chennai</span>
+    <h1 class="brand">Ruchi Tiffin Center</h1>
+    <p class="tagline">Order your favourites online — fresh off the tawa, billed to the rupee, delivered with love.</p>
+    <div class="hero-meta">
+      <div><strong>20–30 min</strong>Avg. delivery</div>
+      <div><strong>5 items</strong>On today's menu</div>
+      <div><strong>₹60+</strong>No minimum order</div>
+    </div>
+  </div>
+</header>
+ 
+<div class="wrap">
+ 
+  <div class="section-label">
+    <span class="num">01</span>
+    <h2>Today's Menu</h2>
+    <div class="rule"></div>
+  </div>
+ 
+  <div class="menu-grid" id="menuGrid">
+    <!-- item cards injected by JS -->
+  </div>
+ 
+  <div class="section-label">
+    <span class="num">02</span>
+    <h2>Your Details</h2>
+    <div class="rule"></div>
+  </div>
+ 
+  <div class="layout-two">
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="field full" id="fld-name">
+          <label for="custName">Full Name</label>
+          <input type="text" id="custName" placeholder="e.g. Arun">
+          <div class="error-msg">Please enter your name (letters only, min 2 characters).</div>
+        </div>
+        <div class="field" id="fld-mobile">
+          <label for="custMobile">Mobile Number</label>
+          <input type="tel" id="custMobile" placeholder="10-digit mobile number" maxlength="10">
+          <div class="error-msg">Enter a valid 10-digit mobile number.</div>
+        </div>
+        <div class="field" id="fld-address" style="grid-column:2 / span 1;">
+          <label for="custAddress">Delivery Address</label>
+          <input type="text" id="custAddress" placeholder="House no, street, area">
+          <div class="error-msg">Please enter your delivery address.</div>
+        </div>
+      </div>
+      <button class="place-order-btn" id="placeOrderBtn">Place Order</button>
+    </div>
+ 
+    <div class="receipt" id="receiptBox">
+      <div class="receipt-inner">
+        <h3>Order Summary</h3>
+        <div id="receiptContent">
+          <p class="placeholder">Select items from the menu and fill in your details — your bill will appear here.</p>
+        </div>
+        <div class="thankyou" id="thankYouMsg">🙏 Thank you for ordering, <span id="thankName"></span>! Your food is being prepared.</div>
+      </div>
+    </div>
+  </div>
+ 
+  <footer>Ruchi Tiffin Center · This is a demo ordering page for practice purposes.</footer>
+</div>
+ 
+<script>
+  const MENU = [
+    { id: 'burger',    name: 'Burger',    price: 120 },
+    { id: 'pizza',     name: 'Pizza',     price: 250 },
+    { id: 'sandwich',  name: 'Sandwich',  price: 90  },
+    { id: 'fries',     name: 'Fries',     price: 80  },
+    { id: 'juice',     name: 'Juice',     price: 60  },
+  ];
+ 
+  const menuGrid = document.getElementById('menuGrid');
+ 
+  MENU.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.id = 'card-' + item.id;
+    card.innerHTML = `
+      <div class="item-top">
+        <div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-price">₹${item.price} / item</div>
+        </div>
+        <label class="chk">
+          <input type="checkbox" id="chk-${item.id}" data-id="${item.id}">
+          <span></span>
+        </label>
+      </div>
+      <div class="qty-row">
+        <span class="lbl">Quantity</span>
+        <div class="qty-controls">
+          <button type="button" data-action="dec" data-id="${item.id}">−</button>
+          <input type="number" id="qty-${item.id}" value="1" min="1" max="20" data-id="${item.id}">
+          <button type="button" data-action="inc" data-id="${item.id}">+</button>
+        </div>
+      </div>
+      <div class="item-subtotal" id="sub-${item.id}"></div>
+    `;
+    menuGrid.appendChild(card);
+  });
+ 
+  // checkbox toggling visuals + qty buttons
+  menuGrid.addEventListener('change', (e) => {
+    if (e.target.matches('input[type=checkbox]')) {
+      const id = e.target.dataset.id;
+      document.getElementById('card-' + id).classList.toggle('active', e.target.checked);
+      updateItemSubtotal(id);
+    }
+    if (e.target.matches('input[type=number]')) {
+      const id = e.target.dataset.id;
+      let v = parseInt(e.target.value, 10);
+      if (isNaN(v) || v < 1) v = 1;
+      if (v > 20) v = 20;
+      e.target.value = v;
+      updateItemSubtotal(id);
+    }
+  });
+ 
+  menuGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const qtyInput = document.getElementById('qty-' + id);
+    let v = parseInt(qtyInput.value, 10) || 1;
+    if (btn.dataset.action === 'inc') v = Math.min(20, v + 1);
+    if (btn.dataset.action === 'dec') v = Math.max(1, v - 1);
+    qtyInput.value = v;
+    updateItemSubtotal(id);
+  });
+ 
+  function updateItemSubtotal(id) {
+    const item = MENU.find(m => m.id === id);
+    const checked = document.getElementById('chk-' + id).checked;
+    const qty = parseInt(document.getElementById('qty-' + id).value, 10) || 0;
+    const subEl = document.getElementById('sub-' + id);
+    subEl.textContent = checked ? `Subtotal: ₹${item.price * qty}` : '';
+  }
+ 
+  // ----- validation -----
+  function setFieldError(fieldId, invalid) {
+    document.getElementById(fieldId).classList.toggle('invalid', invalid);
+  }
+ 
+  function validateName() {
+    const val = document.getElementById('custName').value.trim();
+    const ok = /^[A-Za-z ]{2,40}$/.test(val);
+    setFieldError('fld-name', !ok);
+    return ok;
+  }
+  function validateMobile() {
+    const val = document.getElementById('custMobile').value.trim();
+    const ok = /^[6-9]\d{9}$/.test(val);
+    setFieldError('fld-mobile', !ok);
+    return ok;
+  }
+  function validateAddress() {
+    const val = document.getElementById('custAddress').value.trim();
+    const ok = val.length >= 5;
+    setFieldError('fld-address', !ok);
+    return ok;
+  }
+ 
+  document.getElementById('placeOrderBtn').addEventListener('click', () => {
+    const nameOk = validateName();
+    const mobileOk = validateMobile();
+    const addressOk = validateAddress();
+ 
+    if (!nameOk || !mobileOk || !addressOk) {
+      document.getElementById('thankYouMsg').classList.remove('show');
+      return;
+    }
+ 
+    // gather selected items
+    const selected = MENU.map(item => {
+      const checked = document.getElementById('chk-' + item.id).checked;
+      const qty = parseInt(document.getElementById('qty-' + item.id).value, 10) || 0;
+      return { ...item, qty, checked };
+    }).filter(i => i.checked && i.qty > 0);
+ 
+    const receiptContent = document.getElementById('receiptContent');
+    const thankYouMsg = document.getElementById('thankYouMsg');
+ 
+    if (selected.length === 0) {
+      receiptContent.innerHTML = `<p class="placeholder">Please select at least one item to place an order.</p>`;
+      thankYouMsg.classList.remove('show');
+      return;
+    }
+ 
+    const name = document.getElementById('custName').value.trim();
+    let grandTotal = 0;
+    let linesHTML = `<div class="receipt-line"><span>Customer</span><span>${name}</span></div>`;
+ 
+    selected.forEach(item => {
+      const lineTotal = item.price * item.qty;
+      grandTotal += lineTotal;
+      linesHTML += `<div class="receipt-line"><span>${item.name} x${item.qty}</span><span>₹${lineTotal}</span></div>`;
+    });
+ 
+    linesHTML += `<div class="receipt-total"><span>Grand Total</span><span>₹${grandTotal}</span></div>`;
+    receiptContent.innerHTML = linesHTML;
+ 
+    document.getElementById('thankName').textContent = name;
+    thankYouMsg.classList.add('show');
+  });
+</script>
+</body>
+</html>
